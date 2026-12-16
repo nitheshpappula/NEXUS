@@ -14,3 +14,8 @@ server/dist/
 
 .DS_Store
 Thumbs.db
+server/.agents/
+server/.claude/
+server/.cursor/
+server/.devin/
+server/generated/
