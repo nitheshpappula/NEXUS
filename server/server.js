@@ -6,6 +6,7 @@ const prisma = require('./config/db')
 const authRoutes = require('./routes/authRoutes')
 const workspaceRoutes = require('./routes/workspaceRoutes')
 const projectRoutes = require('./routes/projectRoutes')
+const taskRoutes = require('./routes/taskRoutes')
 const protect = require('./middleware/authMiddleware')
 
 const app = express()
@@ -39,6 +40,7 @@ app.get('/api/test-db', async (req, res) => {
 app.use('/api/auth', authRoutes)
 app.use('/api/workspaces', workspaceRoutes)
 app.use('/api/projects', projectRoutes)
+app.use('/api/tasks', taskRoutes)
 app.get('/api/auth/profile', protect, async (req, res) => {
   try {
     const user = await prisma.user.findUnique({
