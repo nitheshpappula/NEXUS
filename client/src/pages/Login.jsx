@@ -1,7 +1,9 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useContext } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Input from '../components/Input'
+import API from '../services/api'
+import { AuthContext } from '../context/AuthContext'
 
 function Login() {
   const [formData, setFormData] = useState({
@@ -10,6 +12,10 @@ function Login() {
   })
 
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const { login } = useContext(AuthContext)
+  const navigate = useNavigate()
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -18,12 +24,14 @@ function Login() {
       ...formData,
       [name]: value,
     })
+
+    setError('')
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
 
-    if (!formData.email || !formData.password) {
+    if (!formData.email.trim() || !formData.password) {
       setError('Please fill in all fields.')
       return
     }
@@ -38,8 +46,38 @@ function Login() {
       return
     }
 
-    setError('')
-    alert('Login form validated successfully!')
+    try {
+      setError('')
+      setLoading(true)
+
+      const response = await API.post('/auth/login', {
+        email: formData.email.trim(),
+        password: formData.password,
+      })
+
+      login(response.data)
+
+      navigate('/dashboard', { replace: true })
+    } catch (err) {
+      if (!err.response) {
+        setError(
+          'Unable to connect to the NEXUS server. Please check your connection and try again.'
+        )
+      } else if (err.response.status === 401) {
+        setError('Invalid email or password. Please try again.')
+      } else if (err.response.status >= 500) {
+        setError(
+          'The server is temporarily unavailable. Please try again later.'
+        )
+      } else {
+        setError(
+          err.response.data?.message ||
+          'Login failed. Please try again.'
+        )
+      }
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -50,6 +88,7 @@ function Login() {
           <h1 className="text-3xl font-bold text-blue-600">
             NEXUS
           </h1>
+
           <p className="text-gray-500 mt-2">
             Welcome back! Please login to your account.
           </p>
@@ -77,23 +116,27 @@ function Login() {
           />
 
           {error && (
-            <p className="text-red-600 text-sm">
+            <p className="text-red-600 text-sm" role="alert">
               {error}
             </p>
           )}
 
           <button
             type="submit"
-            className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium transition"
+            disabled={loading}
+            className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white py-3 rounded-lg font-medium transition"
           >
-            Login
-            <ArrowRight size={20} />
+            {loading ? 'Logging in...' : 'Login'}
+            {!loading && <ArrowRight size={20} />}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">
           Don't have an account?{' '}
-          <Link to="/register" className="text-blue-600 font-semibold hover:underline">
+          <Link
+            to="/register"
+            className="text-blue-600 font-semibold hover:underline"
+          >
             Register
           </Link>
         </p>
