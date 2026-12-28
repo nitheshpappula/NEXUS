@@ -11,7 +11,28 @@ const protect = require('./middleware/authMiddleware')
 
 const app = express()
 
-app.use(cors())
+// Allowed frontend origins
+const allowedOrigins = (
+  process.env.FRONTEND_URL || 'http://localhost:5173'
+)
+  .split(',')
+  .map((origin) => origin.trim())
+
+// CORS configuration
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true)
+      }
+
+      return callback(new Error('Not allowed by CORS'))
+    },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  })
+)
+
 app.use(express.json())
 
 // Backend status
@@ -28,7 +49,7 @@ app.get('/api/test-db', async (req, res) => {
       message: 'NEXUS database connected successfully!',
     })
   } catch (error) {
-    console.error(error)
+    console.error('Database connection error:', error)
 
     res.status(500).json({
       message: 'Database connection failed',
@@ -36,11 +57,13 @@ app.get('/api/test-db', async (req, res) => {
   }
 })
 
-// Authentication routes
+// Application routes
 app.use('/api/auth', authRoutes)
 app.use('/api/workspaces', workspaceRoutes)
 app.use('/api/projects', projectRoutes)
 app.use('/api/tasks', taskRoutes)
+
+// Existing profile endpoint
 app.get('/api/auth/profile', protect, async (req, res) => {
   try {
     const user = await prisma.user.findUnique({
@@ -67,8 +90,10 @@ app.get('/api/auth/profile', protect, async (req, res) => {
     })
   }
 })
+
+// Server startup
 const PORT = process.env.PORT || 5000
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`NEXUS server running on port ${PORT}`)
 })
