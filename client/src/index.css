@@ -1,1 +1,6 @@
 @import "tailwindcss";
+/* Hide browser's native password reveal button */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
