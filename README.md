@@ -1,4 +1,4 @@
-NEXUS — Full-Stack Web Application
+﻿NEXUS â€” Full-Stack Web Application
 
 NEXUS is a full-stack web application built using React.js, Node.js, Express.js, Prisma and PostgreSQL. It provides user authentication and an interface for managing workspaces, projects and tasks.
 
@@ -43,15 +43,14 @@ Backend
 
 Deployment
 
-- Render — Frontend and backend hosting.
-- Neon — PostgreSQL database hosting.
-- GitHub — Source code management.
+- Render â€” Frontend and backend hosting.
+- Neon â€” PostgreSQL database hosting.
+- GitHub â€” Source code management.
 
-Project Structure
+## Project Structure
 
-
+```text
 NEXUS/
-│
 ├── client/
 │   ├── src/
 │   │   ├── components/
@@ -76,9 +75,7 @@ NEXUS/
 │
 ├── .gitignore
 └── README.md
-
-
-
+```
 Local Installation and Setup
 
 Prerequisites
