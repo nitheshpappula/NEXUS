@@ -1,6 +1,6 @@
-﻿NEXUS â€” Full-Stack Web Application
+NEXUS - Full-Stack Web Application
 
-NEXUS is a full-stack web application built using React.js, Node.js, Express.js, Prisma and PostgreSQL. It provides user authentication and an interface for managing workspaces, projects and tasks.
+NEXUS is a full-stack web application built using React.js, Node.js, Express.js, Prisma, and PostgreSQL. It provides user authentication and an interface for managing workspaces, projects, and tasks.
 
 Live Demo
 
@@ -10,15 +10,15 @@ GitHub Repository: https://github.com/nitheshpappula/NEXUS
 
 Features
 
-- User registration and login.
-- JWT-based user authentication.
-- Protected API routes.
-- Interactive dashboard.
-- Workspace management.
-- Project and task-related application modules.
-- Responsive frontend interface.
-- Password visibility toggle.
-- PostgreSQL database integration.
+- User registration and login
+- JWT-based user authentication
+- Protected API routes
+- Interactive dashboard
+- Workspace management
+- Project and task-related application modules
+- Responsive frontend interface
+- Password visibility toggle
+- PostgreSQL database integration
 
 Technology Stack
 
@@ -43,13 +43,12 @@ Backend
 
 Deployment
 
-- Render â€” Frontend and backend hosting.
-- Neon â€” PostgreSQL database hosting.
-- GitHub â€” Source code management.
+- Render - Frontend and backend hosting
+- Neon - PostgreSQL database hosting
+- GitHub - Source code management
 
-## Project Structure
+Project Structure
 
-```text
 NEXUS/
 ├── client/
 │   ├── src/
@@ -75,7 +74,7 @@ NEXUS/
 │
 ├── .gitignore
 └── README.md
-```
+
 Local Installation and Setup
 
 Prerequisites
@@ -84,12 +83,12 @@ Prerequisites
 - PostgreSQL database
 - Git
 
-1. Clone the repository
+1. Clone the Repository
 
 git clone https://github.com/nitheshpappula/NEXUS.git
 cd NEXUS
 
-2. Install frontend dependencies
+2. Install Frontend Dependencies
 
 cd client
 npm install
@@ -102,11 +101,11 @@ Start the frontend:
 
 npm run dev
 
-3. Install backend dependencies
+3. Install Backend Dependencies
 
 Open another terminal from the project root:
 
-cd NEXUS/server
+cd server
 npm install
 
 Create a ".env" file inside the "server" directory:
@@ -120,7 +119,7 @@ EMAIL_PASS=your_email_password
 
 Replace the example values with your own configuration. Never commit real credentials to GitHub.
 
-4. Set up the database
+4. Set Up the Database
 
 From the server directory, run:
 
@@ -130,23 +129,20 @@ Apply the existing database migrations:
 
 npx prisma migrate deploy
 
-5. Start the backend
+5. Start the Backend
 
 npm run dev
 
-The backend runs at:
+The application runs locally at:
 
-"http://localhost:5000"
-
-The frontend runs at:
-
-"http://localhost:5173"
+- Frontend: http://localhost:5173
+- Backend: http://localhost:5000
 
 API Overview
 
-The backend exposes REST API routes for:
+The backend exposes REST API routes for the following operations:
 
-Route| Purpose
+API Route| Purpose
 "/api/auth"| Authentication
 "/api/workspaces"| Workspace operations
 "/api/projects"| Project operations
@@ -159,9 +155,9 @@ Deployment
 
 The application is deployed using:
 
-- Render for frontend hosting.
-- Render for backend hosting.
-- Neon PostgreSQL for database hosting.
+- Render: Frontend hosting
+- Render: Backend hosting
+- Neon PostgreSQL: Database hosting
 
 Environment variables are configured separately in the hosting environment rather than committed to the repository.
 
@@ -169,9 +165,9 @@ Future Improvements
 
 Planned improvements include:
 
-- Additional account settings functionality.
-- Forgot-password and password-reset user flows.
-- Further production improvements and feature enhancements.
+- Additional account settings functionality
+- Forgot-password and password-reset user flows
+- Further production improvements and feature enhancements
 
 Author
 
