@@ -49,7 +49,9 @@ Deployment
 
 Project Structure
 
+
 NEXUS/
+│
 ├── client/
 │   ├── src/
 │   │   ├── components/
@@ -74,6 +76,8 @@ NEXUS/
 │
 ├── .gitignore
 └── README.md
+
+
 
 Local Installation and Setup
 
